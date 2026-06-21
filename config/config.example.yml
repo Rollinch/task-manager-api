@@ -1,0 +1,24 @@
+server:
+  addr: ":8080"
+  read_timeout: 10s
+  write_timeout: 10s
+  shutdown_timeout: 15s
+
+database:
+  dsn: "root:root@tcp(mysql:3306)/task_manager?parseTime=true&charset=utf8mb4&loc=Local&multiStatements=true"
+  max_open_conns: 25
+  max_idle_conns: 25
+  conn_max_lifetime: 5m
+
+redis:
+  addr: "redis:6379"
+  password: ""
+  db: 0
+
+auth:
+  jwt_secret: "change-me"
+  token_ttl: 24h
+
+email_service:
+  base_url: "http://email-mock:8090"
+  timeout: 2s
